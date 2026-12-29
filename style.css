@@ -3,7 +3,7 @@
   --page: #f2f5f8; --surface: #ffffff; --ink: #17202b; --ink-2: #586575;
   --line: #dfe5ec; --axis: #b9c3ce; --hover: #edf2f8;
   --series: #257de0; --own: #f47230;
-  --t1: #0f4a96; --t2: #257de0; --t3: #84b9f3;
+  --t1: #0f4a96; --t2: #2370cd; --t3: #519ced; --t4: #84b9f3;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -11,7 +11,7 @@
     --page: #0c1118; --surface: #141b26; --ink: #e9eef5; --ink-2: #9aa8b9;
     --line: #263142; --axis: #46556a; --hover: #1c2635;
     --series: #338ced; --own: #e76624;
-    --t1: #9dc8f7; --t2: #338ced; --t3: #1757ac;
+    --t1: #b6d5f8; --t2: #6aabf1; --t3: #257de0; --t4: #1757ac;
   }
 }
 * { box-sizing: border-box; }
@@ -54,7 +54,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .track i { min-width: 2px; background: var(--series); }
 .track i:last-child { border-radius: 0 4px 4px 0; }
 .track .own { background: var(--own); }
-.t1 { background: var(--t1) !important; } .t2 { background: var(--t2) !important; } .t3 { background: var(--t3) !important; }
+.t1 { background: var(--t1) !important; } .t2 { background: var(--t2) !important; } .t3 { background: var(--t3) !important; } .t4 { background: var(--t4) !important; }
 .track .off { opacity: .25; }
 
 .scroll { overflow-x: auto; margin-top: 12px; }
@@ -63,10 +63,10 @@ th, td { padding: 10px 12px; text-align: right; border-bottom: 1px solid var(--l
 thead th { color: var(--ink-2); font-weight: 500; vertical-align: bottom; }
 tbody tr:last-child > * { border-bottom: 0; }
 th:first-child, td:first-child { text-align: left; padding-left: 0; }
-th:nth-child(5), td:nth-child(5) { text-align: left; padding-left: 24px; }
+th:nth-child(6), td:nth-child(6) { text-align: left; padding-left: 24px; }
 th:last-child, td:last-child { padding-right: 0; }
 
-.tiles { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 20px; }
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 20px; }
 .tiles > div { padding-inline: 20px; border-left: 1px solid var(--line); }
 .tiles > div:first-child { padding-left: 0; border-left: 0; }
 .tiles dt { color: var(--ink-2); font-size: .9rem; }
@@ -85,5 +85,6 @@ th:last-child, td:last-child { padding-right: 0; }
   section { padding: 20px 16px; }
   .row { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding-block: 8px; }
   .row .track { grid-row: 2; grid-column: 1 / -1; height: 14px; }
-  .tiles > div { padding-inline: 10px; }
+  .tiles { grid-template-columns: 1fr 1fr; gap: 16px 0; }
+  .tiles > div:nth-child(odd) { padding-left: 0; border-left: 0; }
 }

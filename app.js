@@ -3,8 +3,8 @@
   const data = window.LAST_WAR_DATA;
   const $ = id => document.getElementById(id);
   const OWN = data.highlightTag.toUpperCase();
-  const TIERS = [3, 5, 10];
-  const TIER_LABELS = ["Rank 1–3", "Rank 4–5", "Rank 6–10"];
+  const TIERS = [3, 5, 10, 20];
+  const TIER_LABELS = ["Rank 1–3", "Rank 4–5", "Rank 6–10", "Rank 11–20"];
 
   const el = (tag, cls, text) => {
     const n = document.createElement(tag);
@@ -107,11 +107,11 @@
 
   /* Sections */
   function drawCompare() {
-    const max = Math.max(...servers.map(s => sum(s.alliances.slice(0, 10))));
+    const max = Math.max(...servers.map(s => sum(s.alliances.slice(0, TIERS.at(-1)))));
     $("compare-note").textContent =
       `Combined power of each server’s top ${metric} alliances, strongest server first. Select a server to see its alliances.`;
     $("compare").replaceChildren(...rankedBy(metric).map((s, i) => {
-      const cuts = [[0, 3], [3, 5], [5, 10]];
+      const cuts = TIERS.map((to, i) => [TIERS[i - 1] ?? 0, to]);
       const segs = cuts.map(([from, to], t) => ({
         cls: `t${t + 1}${to > metric ? " off" : ""}`,
         pct: sum(s.alliances.slice(from, to)) / max * 100
