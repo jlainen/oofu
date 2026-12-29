@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>OOFU – Last War alliance power</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <p class="brand">OOFU</p>
+  <h1>Last War alliance power</h1>
+  <p class="sub" id="coverage"></p>
+</header>
+
+<p class="banner" id="sample-banner" hidden><strong>Sample data.</strong> Servers, alliances and numbers are placeholders until the ranking screenshots are added.</p>
+
+<main>
+  <section aria-labelledby="h-compare">
+    <div class="head">
+      <h2 id="h-compare">Server comparison</h2>
+      <div class="seg" role="group" aria-label="Rank servers by" id="metric"></div>
+    </div>
+    <p class="note" id="compare-note"></p>
+    <ul class="legend" id="legend"></ul>
+    <div class="bars" id="compare"></div>
+  </section>
+
+  <section aria-labelledby="h-key">
+    <h2 id="h-key">Key figures by server</h2>
+    <div class="scroll" tabindex="0" role="region" aria-labelledby="h-key">
+      <table>
+        <thead><tr>
+          <th scope="col">Server</th><th scope="col">Top 3</th><th scope="col">Top 5</th><th scope="col">Top 10</th>
+          <th scope="col">Strongest alliance</th><th scope="col">Top 3 share of top 10</th><th scope="col">Screenshot</th>
+        </tr></thead>
+        <tbody id="key"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-server">
+    <div class="head">
+      <h2 id="h-server"></h2>
+      <div class="seg" role="group" aria-label="Choose server" id="picker"></div>
+    </div>
+    <dl class="tiles" id="tiles"></dl>
+    <h3>Alliance ranking</h3>
+    <div class="bars" id="server"></div>
+  </section>
+
+  <section aria-labelledby="h-all">
+    <h2 id="h-all">Strongest alliances across all servers</h2>
+    <p class="note" id="all-note"></p>
+    <div class="bars" id="all"></div>
+  </section>
+</main>
+<div id="tip" role="status" hidden></div>
+<noscript>This page needs JavaScript to draw the charts.</noscript>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
