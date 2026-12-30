@@ -5,7 +5,6 @@
  * - `power` is the full number from the screenshot (underscores are allowed: 12_345_678_901).
  * - `captured` is the date of the screenshot, YYYY-MM-DD.
  * - `id` is the warzone number shown in the game (Warzone #1711 -> 1711).
- * - `status` is the server's label on the Transfer Surge map.
  * - Every total on the page is calculated from this file. Never type totals by hand.
  * - Set `isSample` to false once all servers below are real; that removes the banner.
  */
@@ -14,7 +13,7 @@ window.LAST_WAR_DATA = {
   highlightTag: "oofu",
   servers: [
     {
-      id: 1701, status: "Fully open", captured: "2026-12-30",
+      id: 1701, captured: "2026-12-30",
       alliances: [
         { tag: "GOST", name: "GOLD STAR", power: 16_881_413_455 },
         { tag: "Q8M", name: "Arab Storm", power: 11_559_651_356 },
@@ -39,7 +38,7 @@ window.LAST_WAR_DATA = {
       ]
     },
     {
-      id: 1702, status: "Semi-open", captured: "2026-12-30",
+      id: 1702, captured: "2026-12-30",
       alliances: [
         { tag: "FOWO", name: "Fight On Win O", power: 24_151_059_762 },
         { tag: "HoSS", name: "Harvestor of Souls", power: 21_835_236_427 },
@@ -64,7 +63,7 @@ window.LAST_WAR_DATA = {
       ]
     },
     {
-      id: 1703, status: "Fully open", captured: "2026-12-30",
+      id: 1703, captured: "2026-12-30",
       alliances: [
         { tag: "YOLO", name: "You Only Live Once", power: 15_740_333_559 },
         { tag: "GVG", name: "Gods Versus Giants", power: 14_153_647_599 },
@@ -89,7 +88,7 @@ window.LAST_WAR_DATA = {
       ]
     },
     {
-      id: 1704, status: "Semi-open", captured: "2026-12-30",
+      id: 1704, captured: "2026-12-30",
       alliances: [
         { tag: "AMDO", name: "Ammunition of Doom", power: 22_965_507_904 },
         { tag: "Phix", name: "Phøenix", power: 20_030_430_017 },
@@ -114,7 +113,7 @@ window.LAST_WAR_DATA = {
       ]
     },
     {
-      id: 1705, status: "Fully open", captured: "2026-12-30",
+      id: 1705, captured: "2026-12-30",
       alliances: [
         { tag: "GxU", name: "Ga29 x UwUv", power: 18_304_212_796 },
         { tag: "DKCz", name: "龍神狂d", power: 14_922_621_343 },
@@ -139,7 +138,7 @@ window.LAST_WAR_DATA = {
       ]
     },
     {
-      id: 1706, status: "Semi-open", captured: "2026-12-30",
+      id: 1706, captured: "2026-12-30",
       alliances: [
         { tag: "HOWS", name: "Beaches b trippin", power: 22_932_982_292 },
         { tag: "FRs", name: "Fear", power: 21_485_499_457 },
@@ -164,7 +163,7 @@ window.LAST_WAR_DATA = {
       ]
     },
     {
-      id: 1707, status: "Semi-open", captured: "2026-12-30",
+      id: 1707, captured: "2026-12-30",
       alliances: [
         { tag: "M1LK", name: "Milk Mmen", power: 23_723_975_875 },
         { tag: "Novo", name: "Soul Fighters", power: 20_627_066_148 },
@@ -189,7 +188,7 @@ window.LAST_WAR_DATA = {
       ]
     },
     {
-      id: 1708, status: "Semi-open", captured: "2026-12-30",
+      id: 1708, captured: "2026-12-30",
       alliances: [
         { tag: "FEED", name: "Free Blades", power: 24_963_860_402 },
         { tag: "xHOT", name: "x HOT Alliance", power: 20_017_838_062 },
@@ -214,7 +213,7 @@ window.LAST_WAR_DATA = {
       ]
     },
     {
-      id: 1709, status: "Limited open", captured: "2026-12-30",
+      id: 1709, captured: "2026-12-30",
       alliances: [
         { tag: "VnW", name: "Void Nomad Warriors", power: 25_035_938_782 },
         { tag: "Wex", name: "星願征途", power: 22_508_093_844 },
@@ -239,7 +238,7 @@ window.LAST_WAR_DATA = {
       ]
     },
     {
-      id: 1710, status: "Fully open", captured: "2026-12-30",
+      id: 1710, captured: "2026-12-30",
       alliances: [
         { tag: "Kfo", name: "KAFOU", power: 19_813_838_674 },
         { tag: "SeaS", name: "Secret AgentS", power: 19_561_387_837 },
@@ -264,7 +263,7 @@ window.LAST_WAR_DATA = {
       ]
     },
     {
-      id: 1711, status: "Semi-open", captured: "2026-12-28",
+      id: 1711, captured: "2026-12-28",
       alliances: [
         { tag: "trop", name: "Tropical Movement", power: 20_734_621_969 },
         { tag: "VuDu", name: "Vulturious Duckz", power: 20_356_595_487 },
@@ -289,7 +288,7 @@ window.LAST_WAR_DATA = {
       ]
     },
     {
-      id: 1712, status: "Limited open", captured: "2026-12-30",
+      id: 1712, captured: "2026-12-30",
       alliances: [
         { tag: "PoWr", name: "Pantheon of Wrath", power: 23_076_185_030 },
         { tag: "KMTM", name: "Man To Man", power: 22_077_253_669 },
@@ -314,7 +313,7 @@ window.LAST_WAR_DATA = {
       ]
     },
     {
-      id: 1713, status: "Limited open", captured: "2026-12-30",
+      id: 1713, captured: "2026-12-30",
       alliances: [
         { tag: "Kven", name: "Kor Avengers", power: 25_744_321_053 },
         { tag: "ATNA", name: "Athena KOR", power: 22_437_284_438 },
@@ -339,7 +338,7 @@ window.LAST_WAR_DATA = {
       ]
     },
     {
-      id: 1714, status: "Semi-open", captured: "2026-12-30",
+      id: 1714, captured: "2026-12-30",
       alliances: [
         { tag: "WiSh", name: "星願星語", power: 22_669_657_701 },
         { tag: "ReKT", name: "WithoutMercy", power: 20_968_158_593 },
@@ -364,7 +363,7 @@ window.LAST_WAR_DATA = {
       ]
     },
     {
-      id: 1715, status: "Limited open", captured: "2026-12-30",
+      id: 1715, captured: "2026-12-30",
       alliances: [
         { tag: "Mrju", name: "マリー城", power: 25_821_520_143 },
         { tag: "Popy", name: "poppy", power: 19_682_655_398 },
@@ -389,7 +388,7 @@ window.LAST_WAR_DATA = {
       ]
     },
     {
-      id: 1716, status: "Semi-open", captured: "2026-12-30",
+      id: 1716, captured: "2026-12-30",
       alliances: [
         { tag: "FoSa", name: "Forgotten Saga", power: 22_054_716_483 },
         { tag: "GvA", name: "Götter von Asgard", power: 20_499_759_422 },
@@ -414,7 +413,7 @@ window.LAST_WAR_DATA = {
       ]
     },
     {
-      id: 1717, status: "Semi-open", captured: "2026-12-30",
+      id: 1717, captured: "2026-12-30",
       alliances: [
         { tag: "aReS", name: "ARES Absolute Reign", power: 23_383_868_378 },
         { tag: "PKO", name: "Peace Keeping Org", power: 18_504_838_304 },
@@ -439,7 +438,7 @@ window.LAST_WAR_DATA = {
       ]
     },
     {
-      id: 1718, status: "Semi-open", captured: "2026-12-30",
+      id: 1718, captured: "2026-12-30",
       alliances: [
         { tag: "TWVS", name: "TheWolves", power: 22_993_802_447 },
         { tag: "DSGT", name: "Dark sky GT", power: 20_793_120_019 },
@@ -464,7 +463,7 @@ window.LAST_WAR_DATA = {
       ]
     },
     {
-      id: 1719, status: "Semi-open", captured: "2026-12-30",
+      id: 1719, captured: "2026-12-30",
       alliances: [
         { tag: "GolD", name: "Golden Fire", power: 21_965_475_549 },
         { tag: "WolF", name: "Wolves of Fenrir", power: 21_496_874_380 },
@@ -489,7 +488,7 @@ window.LAST_WAR_DATA = {
       ]
     },
     {
-      id: 1720, status: "Limited open", captured: "2026-12-30",
+      id: 1720, captured: "2026-12-30",
       alliances: [
         { tag: "RUEX", name: "RulerEternalLegionX", power: 22_342_666_674 },
         { tag: "ASi", name: "TürKiYe", power: 20_581_212_518 },
@@ -514,7 +513,7 @@ window.LAST_WAR_DATA = {
       ]
     },
     {
-      id: 1721, status: "Fully open", captured: "2026-12-30",
+      id: 1721, captured: "2026-12-30",
       alliances: [
         { tag: "WAXB", name: "WA4R XBTN REBORN", power: 15_689_463_469 },
         { tag: "TwTw", name: "華盟企業社", power: 14_807_053_155 },
@@ -539,7 +538,7 @@ window.LAST_WAR_DATA = {
       ]
     },
     {
-      id: 1722, status: "Fully open", captured: "2026-12-30",
+      id: 1722, captured: "2026-12-30",
       alliances: [
         { tag: "RWDY", name: "Raccoon City Mercs", power: 16_664_539_010 },
         { tag: "FLSI", name: "Fellowship", power: 14_834_918_935 },
@@ -564,7 +563,7 @@ window.LAST_WAR_DATA = {
       ]
     },
     {
-      id: 1723, status: "Limited open", captured: "2026-12-30",
+      id: 1723, captured: "2026-12-30",
       alliances: [
         { tag: "1PNX", name: "Phoenix 1", power: 25_232_397_627 },
         { tag: "MRCN", name: "Mercenary", power: 22_842_989_053 },
@@ -589,7 +588,7 @@ window.LAST_WAR_DATA = {
       ]
     },
     {
-      id: 1724, status: "Semi-open", captured: "2026-12-30",
+      id: 1724, captured: "2026-12-30",
       alliances: [
         { tag: "NOAs", name: "NOA families", power: 18_880_605_680 },
         { tag: "IGIE", name: "一期 一会", power: 17_789_728_963 },
@@ -614,7 +613,7 @@ window.LAST_WAR_DATA = {
       ]
     },
     {
-      id: 1725, status: "Limited open", captured: "2026-12-30",
+      id: 1725, captured: "2026-12-30",
       alliances: [
         { tag: "FUry", name: "WE ARE FÜRY", power: 22_689_313_031 },
         { tag: "xRIP", name: "DEATH DEALERS", power: 19_873_362_532 },
@@ -639,7 +638,7 @@ window.LAST_WAR_DATA = {
       ]
     },
     {
-      id: 1726, status: "Limited open", captured: "2026-12-30",
+      id: 1726, captured: "2026-12-30",
       alliances: [
         { tag: "ALX1", name: "Amber Legion X", power: 22_800_875_376 },
         { tag: "C4Ps", name: "Psyco Disorder", power: 20_916_008_265 },
@@ -664,7 +663,7 @@ window.LAST_WAR_DATA = {
       ]
     },
     {
-      id: 1727, status: "Limited open", captured: "2026-12-30",
+      id: 1727, captured: "2026-12-30",
       alliances: [
         { tag: "LxC", name: "Last x Crusaders", power: 23_469_503_204 },
         { tag: "ZeD", name: "Zero Doubt", power: 21_611_674_780 },
@@ -689,7 +688,7 @@ window.LAST_WAR_DATA = {
       ]
     },
     {
-      id: 1728, status: "Semi-open", captured: "2026-12-30",
+      id: 1728, captured: "2026-12-30",
       alliances: [
         { tag: "D1CZ", name: "Massive Damage", power: 22_190_924_916 },
         { tag: "TEPX", name: "The Empire X", power: 20_887_152_050 },
@@ -714,7 +713,7 @@ window.LAST_WAR_DATA = {
       ]
     },
     {
-      id: 1729, status: "Semi-open", captured: "2026-12-30",
+      id: 1729, captured: "2026-12-30",
       alliances: [
         { tag: "2RAN", name: "TURANN", power: 21_392_515_535 },
         { tag: "DOMX", name: "NOMADS", power: 21_204_909_633 },
@@ -739,7 +738,7 @@ window.LAST_WAR_DATA = {
       ]
     },
     {
-      id: 1730, status: "Semi-open", captured: "2026-12-30",
+      id: 1730, captured: "2026-12-30",
       alliances: [
         { tag: "OATH", name: "FOR HONOR", power: 22_573_803_898 },
         { tag: "PIVT", name: "PIVOT", power: 19_444_533_739 },
@@ -764,7 +763,7 @@ window.LAST_WAR_DATA = {
       ]
     },
     {
-      id: 1731, status: "Fully open", captured: "2026-12-30",
+      id: 1731, captured: "2026-12-30",
       alliances: [
         { tag: "NEVo", name: "NESTATIC EVOLUTION", power: 20_336_339_896 },
         { tag: "NEVO", name: "NΞSTATIC ΞVOLUTION", power: 19_588_679_694 },
@@ -789,7 +788,7 @@ window.LAST_WAR_DATA = {
       ]
     },
     {
-      id: 1732, status: "Semi-open", captured: "2026-12-30",
+      id: 1732, captured: "2026-12-30",
       alliances: [
         { tag: "F1R3", name: "F1R3 ONE BR", power: 21_754_870_635 },
         { tag: "LV87", name: "猛兔突擊隊", power: 20_951_725_108 },
@@ -814,7 +813,7 @@ window.LAST_WAR_DATA = {
       ]
     },
     {
-      id: 1733, status: "Limited open", captured: "2026-12-30",
+      id: 1733, captured: "2026-12-30",
       alliances: [
         { tag: "7SUN", name: "Universe7", power: 20_990_092_605 },
         { tag: "ASTa", name: "Ad Astra", power: 20_250_989_183 },
@@ -839,7 +838,7 @@ window.LAST_WAR_DATA = {
       ]
     },
     {
-      id: 1734, status: "Fully open", captured: "2026-12-30",
+      id: 1734, captured: "2026-12-30",
       alliances: [
         { tag: "HCKS", name: "Diamonds777", power: 15_547_756_581 },
         { tag: "RoAd", name: "SKY D ROAD", power: 13_980_012_308 },
@@ -864,7 +863,7 @@ window.LAST_WAR_DATA = {
       ]
     },
     {
-      id: 1735, status: "Limited open", captured: "2026-12-30",
+      id: 1735, captured: "2026-12-30",
       alliances: [
         { tag: "KuMa", name: "BearForce One", power: 23_817_221_423 },
         { tag: "WOWF", name: "World of War", power: 22_582_051_478 },
@@ -889,7 +888,7 @@ window.LAST_WAR_DATA = {
       ]
     },
     {
-      id: 1736, status: "Semi-open", captured: "2026-12-30",
+      id: 1736, captured: "2026-12-30",
       alliances: [
         { tag: "AbLy", name: "Just Having Fun", power: 22_307_730_626 },
         { tag: "TFFs", name: "Thru Fire and Flames", power: 20_039_576_217 },
@@ -914,7 +913,7 @@ window.LAST_WAR_DATA = {
       ]
     },
     {
-      id: 1737, status: "Limited open", captured: "2026-12-30",
+      id: 1737, captured: "2026-12-30",
       alliances: [
         { tag: "PRI", name: "Prime Authority", power: 23_532_586_647 },
         { tag: "iMMO", name: "iMMORTALITY", power: 19_915_006_609 },
@@ -939,7 +938,7 @@ window.LAST_WAR_DATA = {
       ]
     },
     {
-      id: 1738, status: "Fully open", captured: "2026-12-30",
+      id: 1738, captured: "2026-12-30",
       alliances: [
         { tag: "POOR", name: "Players out of rss", power: 15_596_185_634 },
         { tag: "LAZR", name: "Lazarus Rising", power: 14_192_133_146 },
@@ -964,7 +963,7 @@ window.LAST_WAR_DATA = {
       ]
     },
     {
-      id: 1739, status: "Semi-open", captured: "2026-12-30",
+      id: 1739, captured: "2026-12-30",
       alliances: [
         { tag: "KIL1", name: "The AssassinS", power: 22_226_403_837 },
         { tag: "LwRr", name: "Les WaRdens runiques", power: 20_018_368_616 },
@@ -989,7 +988,7 @@ window.LAST_WAR_DATA = {
       ]
     },
     {
-      id: 1740, status: "Semi-open", captured: "2026-12-30",
+      id: 1740, captured: "2026-12-30",
       alliances: [
         { tag: "WANF", name: "We are not farmers", power: 22_909_768_929 },
         { tag: "NFOB", name: "No Fear Of Battles", power: 19_814_416_507 },
@@ -1014,7 +1013,7 @@ window.LAST_WAR_DATA = {
       ]
     },
     {
-      id: 1741, status: "Limited open", captured: "2026-12-30",
+      id: 1741, captured: "2026-12-30",
       alliances: [
         { tag: "FHAL", name: "Those Crazy People", power: 23_964_817_575 },
         { tag: "LSFG", name: "GLIZZY GVNG", power: 21_789_400_798 },
@@ -1039,7 +1038,7 @@ window.LAST_WAR_DATA = {
       ]
     },
     {
-      id: 1742, status: "Semi-open", captured: "2026-12-30",
+      id: 1742, captured: "2026-12-30",
       alliances: [
         { tag: "PowR", name: "Power Rangers", power: 21_961_801_210 },
         { tag: "sxy", name: "Phoenix Arise", power: 21_410_659_194 },
@@ -1064,7 +1063,7 @@ window.LAST_WAR_DATA = {
       ]
     },
     {
-      id: 1743, status: "Fully open", captured: "2026-12-30",
+      id: 1743, captured: "2026-12-30",
       alliances: [
         { tag: "Szrn", name: "Suzuran Empire", power: 17_599_194_515 },
         { tag: "NXTO", name: "NEXT CORE", power: 15_736_148_226 },
@@ -1089,7 +1088,7 @@ window.LAST_WAR_DATA = {
       ]
     },
     {
-      id: 1744, status: "Semi-open", captured: "2026-12-30",
+      id: 1744, captured: "2026-12-30",
       alliances: [
         { tag: "BSrK", name: "Berserk 광폭", power: 20_707_024_679 },
         { tag: "TnUp", name: "TonUp", power: 20_313_071_888 },
@@ -1114,7 +1113,7 @@ window.LAST_WAR_DATA = {
       ]
     },
     {
-      id: 1745, status: "Limited open", captured: "2026-12-30",
+      id: 1745, captured: "2026-12-30",
       alliances: [
         { tag: "JSBY", name: "精神病院", power: 22_447_853_539 },
         { tag: "NOVR", name: "Order of Vanguard", power: 21_941_345_523 },
@@ -1139,7 +1138,7 @@ window.LAST_WAR_DATA = {
       ]
     },
     {
-      id: 1746, status: "Fully open", captured: "2026-12-30",
+      id: 1746, captured: "2026-12-30",
       alliances: [
         { tag: "LVTH", name: "lululemon 華人盟", power: 19_449_378_008 },
         { tag: "87rv", name: "87 reavers", power: 13_380_285_929 },
@@ -1164,7 +1163,7 @@ window.LAST_WAR_DATA = {
       ]
     },
     {
-      id: 1747, status: "Limited open", captured: "2026-12-30",
+      id: 1747, captured: "2026-12-30",
       alliances: [
         { tag: "ForD", name: "Fight or Die", power: 24_029_592_476 },
         { tag: "SvP", name: "Savage Protocol", power: 23_472_236_057 },
@@ -1189,7 +1188,7 @@ window.LAST_WAR_DATA = {
       ]
     },
     {
-      id: 1748, status: "Fully open", captured: "2026-12-30",
+      id: 1748, captured: "2026-12-30",
       alliances: [
         { tag: "Ho25", name: "HideOut25", power: 19_631_963_581 },
         { tag: "LICK", name: "Lolli Inf Candy Klrs", power: 18_220_581_491 },
@@ -1214,7 +1213,7 @@ window.LAST_WAR_DATA = {
       ]
     },
     {
-      id: 1749, status: "Semi-open", captured: "2026-12-30",
+      id: 1749, captured: "2026-12-30",
       alliances: [
         { tag: "ForX", name: "For the Unknown", power: 24_196_816_261 },
         { tag: "Trsh", name: "trsh pandas", power: 19_139_973_231 },
@@ -1239,7 +1238,7 @@ window.LAST_WAR_DATA = {
       ]
     },
     {
-      id: 1750, status: "Semi-open", captured: "2026-12-30",
+      id: 1750, captured: "2026-12-30",
       alliances: [
         { tag: "RBTH", name: "Re13irth", power: 22_140_220_268 },
         { tag: "m0m0", name: "桃太郎伝説", power: 18_902_709_823 },
@@ -1264,7 +1263,7 @@ window.LAST_WAR_DATA = {
       ]
     },
     {
-      id: 1751, status: "Semi-open", captured: "2026-12-30",
+      id: 1751, captured: "2026-12-30",
       alliances: [
         { tag: "W44R", name: "WE ARE RELENTLESS", power: 23_547_233_355 },
         { tag: "CoVa", name: "Castle of Valor", power: 21_204_218_702 },
@@ -1289,7 +1288,7 @@ window.LAST_WAR_DATA = {
       ]
     },
     {
-      id: 1752, status: "Fully open", captured: "2026-12-30",
+      id: 1752, captured: "2026-12-30",
       alliances: [
         { tag: "IDIY", name: "Stay Wild", power: 15_129_715_648 },
         { tag: "GKLW", name: "GodKings Of Last War", power: 13_848_785_249 },
@@ -1314,7 +1313,7 @@ window.LAST_WAR_DATA = {
       ]
     },
     {
-      id: 1753, status: "Fully open", captured: "2026-12-30",
+      id: 1753, captured: "2026-12-30",
       alliances: [
         { tag: "blv8", name: "obliviate", power: 21_792_486_074 },
         { tag: "VViP", name: "Chay Pay Chill", power: 16_045_882_103 },
@@ -1339,7 +1338,7 @@ window.LAST_WAR_DATA = {
       ]
     },
     {
-      id: 1754, status: "Semi-open", captured: "2026-12-30",
+      id: 1754, captured: "2026-12-30",
       alliances: [
         { tag: "TR10", name: "TRKQ", power: 23_567_951_282 },
         { tag: "IROn", name: "IRON FIST", power: 22_811_959_007 },
@@ -1364,7 +1363,7 @@ window.LAST_WAR_DATA = {
       ]
     },
     {
-      id: 1755, status: "Semi-open", captured: "2026-12-30",
+      id: 1755, captured: "2026-12-30",
       alliances: [
         { tag: "LOFL", name: "League Of Legends", power: 20_995_201_835 },
         { tag: "UN4A", name: "United for All", power: 20_229_487_065 },
@@ -1389,7 +1388,7 @@ window.LAST_WAR_DATA = {
       ]
     },
     {
-      id: 1756, status: "Semi-open", captured: "2026-12-30",
+      id: 1756, captured: "2026-12-30",
       alliances: [
         { tag: "3M3", name: "3 Mighty Monk3ys", power: 21_558_671_780 },
         { tag: "NExS", name: "ƝEXUS", power: 21_414_532_412 },
@@ -1414,7 +1413,7 @@ window.LAST_WAR_DATA = {
       ]
     },
     {
-      id: 1757, status: "Fully open", captured: "2026-12-30",
+      id: 1757, captured: "2026-12-30",
       alliances: [
         { tag: "KoZo", name: "Korean Zombiekillers", power: 21_330_933_328 },
         { tag: "MyHT", name: "Mythic HearTs", power: 19_623_498_756 },
@@ -1439,7 +1438,7 @@ window.LAST_WAR_DATA = {
       ]
     },
     {
-      id: 1758, status: "Semi-open", captured: "2026-12-30",
+      id: 1758, captured: "2026-12-30",
       alliances: [
         { tag: "YMA2", name: "Y N O M A S", power: 21_076_174_552 },
         { tag: "LS8", name: "Lucky Strike 8", power: 17_376_419_896 },
@@ -1464,7 +1463,7 @@ window.LAST_WAR_DATA = {
       ]
     },
     {
-      id: 1759, status: "Semi-open", captured: "2026-12-30",
+      id: 1759, captured: "2026-12-30",
       alliances: [
         { tag: "WAZE", name: "WarteZimmer", power: 20_398_418_494 },
         { tag: "HSVL", name: "HOUSE OF VALOR", power: 19_837_705_522 },
@@ -1489,7 +1488,7 @@ window.LAST_WAR_DATA = {
       ]
     },
     {
-      id: 1760, status: "Semi-open", captured: "2026-12-30",
+      id: 1760, captured: "2026-12-30",
       alliances: [
         { tag: "Kogu", name: "Keep on Get up", power: 24_121_255_470 },
         { tag: "gOOn", name: "Gremlin Corps", power: 19_390_625_156 },
@@ -1514,7 +1513,7 @@ window.LAST_WAR_DATA = {
       ]
     },
     {
-      id: 1761, status: "Fully open", captured: "2026-12-30",
+      id: 1761, captured: "2026-12-30",
       alliances: [
         { tag: "SynD", name: "SynDicate™", power: 20_651_086_605 },
         { tag: "SGoD", name: "GOD SLAYER", power: 19_420_340_431 },
@@ -1539,7 +1538,7 @@ window.LAST_WAR_DATA = {
       ]
     },
     {
-      id: 1762, status: "Semi-open", captured: "2026-12-30",
+      id: 1762, captured: "2026-12-30",
       alliances: [
         { tag: "Buns", name: "Battle Bunnies", power: 23_934_912_404 },
         { tag: "DRLR", name: "Dragons Lair", power: 21_069_225_761 },
@@ -1564,7 +1563,7 @@ window.LAST_WAR_DATA = {
       ]
     },
     {
-      id: 1763, status: "Limited open", captured: "2026-12-30",
+      id: 1763, captured: "2026-12-30",
       alliances: [
         { tag: "LDRs", name: "LEADERs", power: 26_731_730_286 },
         { tag: "WTNx", name: "Wrath of the Phoenix", power: 21_457_961_394 },
@@ -1589,7 +1588,7 @@ window.LAST_WAR_DATA = {
       ]
     },
     {
-      id: 1764, status: "Semi-open", captured: "2026-12-30",
+      id: 1764, captured: "2026-12-30",
       alliances: [
         { tag: "LEOS", name: "JSTARS", power: 20_381_961_767 },
         { tag: "ELit", name: "Elite Guardians", power: 20_177_689_731 },

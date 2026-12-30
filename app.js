@@ -5,7 +5,6 @@
   const OWN = data.highlightTag.toUpperCase();
   const TIERS = [3, 5, 10, 20];
   const TIER_LABELS = ["Rank 1–3", "Rank 4–5", "Rank 6–10", "Rank 11–20"];
-  const STATUSES = ["Fully open", "Semi-open", "Limited open"];
   const SHORT_LIST = 15;
   const HEAT_STEPS = 7;
   const MAX_COMPARE = 4;
@@ -49,7 +48,7 @@
   everyone.forEach((a, i) => { a.place = i + 1; });
 
   /* State */
-  let view = "overview", metric = 10, status = null, showAll = false, selected = home || servers[0];
+  let view = "overview", metric = 10, showAll = false, selected = home || servers[0];
   let sortKey = "10", sortDir = -1, allShown = PAGE;
   let picks = home ? [home] : [];
 
@@ -76,7 +75,7 @@
     hits.sort((a, b) => exact(b) - exact(a) || b.power - a.power);
     found = { servers: new Set(hits.map(a => a.home)), alliances: new Set(hits) };
   }
-  const visible = s => (!status || s.status === status) && (!found || found.servers.has(s));
+  const visible = s => !found || found.servers.has(s);
 
   /* Tooltip */
   const tip = $("tip");
@@ -105,7 +104,7 @@
     node.addEventListener("blur", () => { tip.hidden = true; });
   }
   addEventListener("scroll", () => { tip.hidden = true; }, { passive: true });
-  const serverTip = (node, s) => attachTip(node, `${label(s)} · ${s.status}`, [
+  const serverTip = (node, s) => attachTip(node, label(s), [
     ...TIERS.map(n => [`Top ${n}`, s.top[n] == null ? "n/a" : full(s.top[n])]),
     [`Index, top ${metric}`, s.index[metric] ?? "n/a"],
     [`Rank, top ${metric}`, s.rank[metric] ? `${s.rank[metric]} of ${known[metric]}` : "n/a"]
@@ -170,7 +169,7 @@
       const c = el("button", `cell ${visible(s) && v != null ? "h" + step(v) : "out"}${s === home ? " own" : ""}`);
       c.type = "button";
       c.append(el("span", "id", label(s)), el("span", "idx", v ?? "n/a"));
-      c.setAttribute("aria-label", `${label(s)}, ${s.status}, index ${v ?? "not available"}. Show alliances`);
+      c.setAttribute("aria-label", `${label(s)}, index ${v ?? "not available"}. Show alliances`);
       serverTip(c, s);
       c.addEventListener("click", () => openServer(s));
       return c;
@@ -186,8 +185,8 @@
     const list = rankedBy(metric).filter(visible);
     const max = Math.max(...servers.map(s => sum(s.alliances.slice(0, TIERS.at(-1)))));
     $("rank-note").textContent = `Combined power of each server’s top ${metric} alliances. ` +
-      (!list.length ? "No servers match. Change the search or the transfer status."
-        : status || found ? `Showing ${list.length} of ${servers.length} servers; ranks count all of them.`
+      (!list.length ? "No servers match. Change the search."
+        : found ? `Showing ${list.length} of ${servers.length} servers; ranks count all of them.`
         : `Ranks count all ${servers.length} servers.`);
     const cuts = TIERS.map((to, i) => [TIERS[i - 1] ?? 0, to]);
     const make = s => {
@@ -195,10 +194,10 @@
         cls: `t${t + 1}${to > metric ? " off" : ""}`,
         pct: sum(s.alliances.slice(from, to)) / max * 100
       })).filter(x => x.pct > 0);
-      const r = row("button", s.rank[metric] ?? "–", label(s), s.status, short(s.top[metric]), segs);
+      const r = row("button", s.rank[metric] ?? "–", label(s), "", short(s.top[metric]), segs);
       if (s === home) { r.classList.add("mine"); r.querySelector(".tag").after(badge()); }
       r.type = "button";
-      r.setAttribute("aria-label", `${label(s)}, ${s === home ? OWN + ", " : ""}${s.status}, top ${metric} power ${short(s.top[metric])}. Show alliances`);
+      r.setAttribute("aria-label", `${label(s)}, ${s === home ? OWN + ", " : ""}top ${metric} power ${short(s.top[metric])}. Show alliances`);
       serverTip(r, s);
       r.addEventListener("click", () => openServer(s));
       return r;
@@ -212,7 +211,6 @@
   }
   const COLUMNS = [
     ["id", "Server", s => s.id, 1, "l"],
-    ["status", "Transfer status", s => STATUSES.indexOf(s.status), 1, "l"],
     ...TIERS.map(n => [String(n), `Top ${n}`, s => s.top[n] ?? -1, -1]),
     ["index", "Index", s => s.index[metric] ?? -1, -1],
     ["lead", "Strongest alliance", s => s.alliances[0]?.power ?? -1, -1, "l"],
@@ -256,7 +254,7 @@
           for (const i of $("key").querySelectorAll("input")) i.disabled = !i.checked && picks.length >= MAX_COMPARE;
         });
         th.append(tick, open);
-        tr.append(th, el("td", "l", s.status), ...TIERS.map(n => el("td", "", short(s.top[n]))),
+        tr.append(th, ...TIERS.map(n => el("td", "", short(s.top[n]))),
           el("td", "", s.index[metric] ?? "n/a"),
           el("td", "l", lead ? `[${lead.tag}] ${short(lead.power)}` : "n/a"),
           el("td", "", s.top[10] ? Math.round(s.top[3] / s.top[10] * 100) + "%" : "n/a"));
@@ -267,7 +265,6 @@
   function drawServer() {
     const s = selected;
     $("h-server").textContent = label(s);
-    $("server-note").textContent = `${s.status}.`;
     if (s === home) $("h-server").append(badge());
     $("picker").value = s.id;
     $("tiles").replaceChildren(...TIERS.map(n => {
@@ -299,7 +296,7 @@
     $("all-more").textContent = `Show ${Math.min(PAGE, list.length - shown.length)} more`;
     $("all-note").textContent = list.length
       ? `Showing ${full(shown.length)} of ${full(list.length)} alliances. Ranks count all ${full(everyone.length)} we have data for. Select one to see its server.`
-      : "No alliances match. Change the search or the transfer status.";
+      : "No alliances match. Change the search.";
   }
 
   /* Comparison. The first server is the baseline for the differences. */
@@ -355,9 +352,7 @@
       const x = button("x", "×", () => togglePick(s));
       x.setAttribute("aria-label", `Remove ${label(s)}`);
       th.firstChild.append(x);
-      const info = el("small", "", s.status);
-      if (s === home) info.prepend(badge(), " ");
-      th.append(info);
+      if (s === home) th.append(badge());
     });
     const line = (name, cells) => {
       const tr = el("tr");
@@ -498,10 +493,6 @@
       return d;
     }));
     const cells = (tr, list) => { tr.append(...list.map(([text, cls]) => el("td", cls || "", text))); return tr; };
-    $("would-status").replaceChildren(...STATUSES.map(t => {
-      const g = others.filter(s => s.status === t);
-      return cells(el("tr"), [[t, "l"], [g.length], [within(g, 1)], [within(g, 3)]]);
-    }));
 
     const diff = a => a === own ? "" : (a.power > own.power ? "+" : "−") + short(Math.abs(a.power - own.power));
     const near = (list, place, name) => list.map(a => cells(el("tr", a.tag === own.tag ? "own" : ""),
@@ -570,8 +561,7 @@
     if (view === "compare" && wanted.length) picks = wanted.slice(0, MAX_COMPARE);
     if (location.hash && location.hash !== hashFor(view)) history.replaceState(null, "", hashFor(view));
     for (const n of document.querySelectorAll("[data-view]")) n.hidden = n.dataset.view !== view;
-    for (const n of document.querySelectorAll("[data-for]")) n.hidden = !n.dataset.for.split(" ").includes(view);
-    $("filters").hidden = view === "oofu" || view === "server" || view === "compare";
+    $("filters").hidden = view !== "overview" && view !== "table";
     for (const a of $("nav").children) {
       if (a.hash === "#" + view) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     }
@@ -598,9 +588,6 @@
     metric = n;
     draw();
   });
-  segmented($("status"), [[null, `All ${servers.length}`],
-    ...STATUSES.map(t => [t, `${t} (${servers.filter(s => s.status === t).length})`])],
-    t => t === status, t => { status = t; allShown = PAGE; draw(); });
   $("more").addEventListener("click", () => { showAll = !showAll; drawRanking(); });
   $("all-more").addEventListener("click", () => { allShown += PAGE; drawAll(); });
   $("picker").append(...servers.map(s => {

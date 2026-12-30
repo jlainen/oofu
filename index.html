@@ -38,8 +38,7 @@
   </div>
 
   <div class="filters" id="filters">
-    <div data-for="overview table"><span class="flabel" id="l-metric">Compare by</span><div class="seg" role="group" aria-labelledby="l-metric" id="metric"></div></div>
-    <div data-for="overview table alliances"><span class="flabel" id="l-status">Transfer status</span><div class="seg" role="group" aria-labelledby="l-status" id="status"></div></div>
+    <div><span class="flabel" id="l-metric">Compare by</span><div class="seg" role="group" aria-labelledby="l-metric" id="metric"></div></div>
   </div>
 
   <div data-view="overview">
@@ -73,8 +72,6 @@
       <h2 id="h-would">Where OOFU would rank on other servers</h2>
       <p class="note" id="would-note"></p>
       <div class="places" id="would"></div>
-      <h3>By transfer status</h3>
-      <div class="scroll"><table class="plain"><thead><tr><th class="l" scope="col">Transfer status</th><th scope="col">Servers</th><th scope="col">OOFU 1st</th><th scope="col">OOFU in top 3</th></tr></thead><tbody id="would-status"></tbody></table></div>
     </section>
     <section class="split" aria-label="Closest rivals">
       <div><h2 id="h-near-home"></h2><p class="note">Difference in power compared with OOFU.</p><table class="plain"><tbody id="near-home"></tbody></table></div>
@@ -90,7 +87,7 @@
   <div data-view="server" hidden>
     <section aria-labelledby="h-server">
       <div class="head">
-        <div><h2 id="h-server"></h2><p class="note" id="server-note"></p></div>
+        <div><h2 id="h-server"></h2></div>
         <div class="pick">
           <button type="button" class="btn sq" id="prev" aria-label="Previous server">‹</button>
           <select class="btn" id="picker" aria-label="Server"></select>
@@ -133,7 +130,7 @@
           <tbody id="key"></tbody>
         </table>
       </div>
-      <p class="note" id="key-empty" hidden>No servers match. Change the search or the transfer status.</p>
+      <p class="note" id="key-empty" hidden>No servers match. Change the search.</p>
     </section>
   </div>
 
