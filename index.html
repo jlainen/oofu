@@ -17,45 +17,134 @@
 
 <p class="banner" id="sample-banner" hidden><strong>Sample data.</strong> Servers, alliances and numbers are placeholders until the ranking screenshots are added.</p>
 
+<div class="bar" id="bar">
+  <div class="bar-in">
+    <nav aria-label="Views" id="nav">
+      <a href="#overview">Overview</a>
+      <a href="#oofu" id="nav-own">OOFU</a>
+      <a href="#server">Server</a>
+      <a href="#compare" id="nav-compare">Compare</a>
+      <a href="#table">Table</a>
+      <a href="#alliances">Alliances</a>
+    </nav>
+    <input type="search" id="q" aria-label="Search servers and alliances" placeholder="Server number or alliance" autocomplete="off" spellcheck="false">
+  </div>
+</div>
+
 <main>
-  <section aria-labelledby="h-compare">
-    <div class="head">
-      <h2 id="h-compare">Server comparison</h2>
-      <div class="seg" role="group" aria-label="Rank servers by" id="metric"></div>
-    </div>
-    <p class="note" id="compare-note"></p>
-    <ul class="legend" id="legend"></ul>
-    <div class="bars" id="compare"></div>
-  </section>
+  <div class="results" id="results" hidden>
+    <p id="results-text" role="status"></p>
+    <div class="chips" id="results-chips"></div>
+  </div>
 
-  <section aria-labelledby="h-key">
-    <h2 id="h-key">Key figures by server</h2>
-    <div class="scroll" tabindex="0" role="region" aria-labelledby="h-key">
-      <table>
-        <thead><tr>
-          <th scope="col">Server</th><th scope="col">Top 3</th><th scope="col">Top 5</th><th scope="col">Top 10</th><th scope="col">Top 20</th>
-          <th scope="col">Strongest alliance</th><th scope="col">Top 3 share of top 10</th><th scope="col">Screenshot</th>
-        </tr></thead>
-        <tbody id="key"></tbody>
-      </table>
-    </div>
-  </section>
+  <div class="filters" id="filters">
+    <div data-for="overview table"><span class="flabel" id="l-metric">Compare by</span><div class="seg" role="group" aria-labelledby="l-metric" id="metric"></div></div>
+    <div data-for="overview table alliances"><span class="flabel" id="l-status">Transfer status</span><div class="seg" role="group" aria-labelledby="l-status" id="status"></div></div>
+  </div>
 
-  <section aria-labelledby="h-server">
-    <div class="head">
-      <h2 id="h-server"></h2>
-      <div class="seg" role="group" aria-label="Choose server" id="picker"></div>
-    </div>
-    <dl class="tiles" id="tiles"></dl>
-    <h3>Alliance ranking</h3>
-    <div class="bars" id="server"></div>
-  </section>
+  <div data-view="overview">
+    <section aria-labelledby="h-index">
+      <h2 id="h-index">Server index</h2>
+      <p class="note" id="index-note"></p>
+      <div class="scale" id="scale"></div>
+      <div class="map" id="map"></div>
+    </section>
+    <section aria-labelledby="h-rank">
+      <h2 id="h-rank">Server ranking</h2>
+      <p class="note" id="rank-note"></p>
+      <ul class="legend" id="legend"></ul>
+      <div class="bars" id="ranking"></div>
+      <button type="button" class="btn more" id="more"></button>
+    </section>
+  </div>
 
-  <section aria-labelledby="h-all">
-    <h2 id="h-all">Strongest alliances across all servers</h2>
-    <p class="note" id="all-note"></p>
-    <div class="bars" id="all"></div>
-  </section>
+  <div data-view="oofu" hidden>
+    <section aria-labelledby="h-own">
+      <h2 id="h-own">OOFU analysis</h2>
+      <p class="lead" id="own-lead"></p>
+      <dl class="tiles" id="own-tiles"></dl>
+      <p class="note">Based on alliance power only.</p>
+    </section>
+    <section aria-labelledby="h-facts">
+      <h2 id="h-facts">Key facts</h2>
+      <ul class="points" id="own-facts"></ul>
+    </section>
+    <section aria-labelledby="h-would">
+      <h2 id="h-would">Where OOFU would rank on other servers</h2>
+      <p class="note" id="would-note"></p>
+      <div class="places" id="would"></div>
+      <h3>By transfer status</h3>
+      <div class="scroll"><table class="plain"><thead><tr><th class="l" scope="col">Transfer status</th><th scope="col">Servers</th><th scope="col">OOFU 1st</th><th scope="col">OOFU in top 3</th></tr></thead><tbody id="would-status"></tbody></table></div>
+    </section>
+    <section class="split" aria-label="Closest rivals">
+      <div><h2 id="h-near-home"></h2><p class="note">Difference in power compared with OOFU.</p><table class="plain"><tbody id="near-home"></tbody></table></div>
+      <div><h2>Closest in the wave</h2><p class="note">The alliances just above and below OOFU.</p><table class="plain"><tbody id="near-wave"></tbody></table></div>
+    </section>
+    <section aria-labelledby="h-around">
+      <h2 id="h-around"></h2>
+      <p class="note" id="around-note"></p>
+      <div class="scroll"><table class="plain"><thead><tr><th class="l" scope="col">Alliances</th><th scope="col">Combined power</th><th scope="col">Average server</th><th scope="col">Difference</th><th scope="col">Place among servers</th></tr></thead><tbody id="around"></tbody></table></div>
+    </section>
+  </div>
+
+  <div data-view="server" hidden>
+    <section aria-labelledby="h-server">
+      <div class="head">
+        <div><h2 id="h-server"></h2><p class="note" id="server-note"></p></div>
+        <div class="pick">
+          <button type="button" class="btn sq" id="prev" aria-label="Previous server">‹</button>
+          <select class="btn" id="picker" aria-label="Server"></select>
+          <button type="button" class="btn sq" id="next" aria-label="Next server">›</button>
+          <button type="button" class="btn" id="server-compare"></button>
+        </div>
+      </div>
+      <dl class="tiles" id="tiles"></dl>
+      <h3>Alliance ranking</h3>
+      <div class="bars" id="server"></div>
+    </section>
+  </div>
+
+  <div data-view="compare" hidden>
+    <section aria-labelledby="h-compare">
+      <div class="head">
+        <div><h2 id="h-compare">Compare servers</h2><p class="note" id="compare-note"></p></div>
+        <div class="pick">
+          <select class="btn" id="add" aria-label="Add a server to the comparison"></select>
+          <button type="button" class="btn" id="clear">Clear</button>
+        </div>
+      </div>
+      <div class="chips" id="suggest"></div>
+      <div class="scroll" id="cmp-scroll" tabindex="0" role="region" aria-labelledby="h-compare"><table class="cmp" id="cmp"></table></div>
+    </section>
+    <section aria-labelledby="h-duel" id="duel-section">
+      <h2 id="h-duel">Alliance by alliance</h2>
+      <p class="note">Alliances with the same rank on each server, drawn on one scale. The strongest in each row is in bold.</p>
+      <div class="scroll" tabindex="0" role="region" aria-labelledby="h-duel"><table class="cmp" id="duel"></table></div>
+    </section>
+  </div>
+
+  <div data-view="table" hidden>
+    <section aria-labelledby="h-key">
+      <h2 id="h-key">Key figures by server</h2>
+      <p class="note">Select a column heading to sort. Tick up to four servers to compare them. Top 3 share is how much of the top 10 power sits in the three strongest alliances.</p>
+      <div class="scroll tall" tabindex="0" role="region" aria-labelledby="h-key">
+        <table>
+          <thead><tr id="key-head"></tr></thead>
+          <tbody id="key"></tbody>
+        </table>
+      </div>
+      <p class="note" id="key-empty" hidden>No servers match. Change the search or the transfer status.</p>
+    </section>
+  </div>
+
+  <div data-view="alliances" hidden>
+    <section aria-labelledby="h-all">
+      <h2 id="h-all">Strongest alliances</h2>
+      <p class="note" id="all-note"></p>
+      <div class="bars" id="all"></div>
+      <button type="button" class="btn more" id="all-more"></button>
+    </section>
+  </div>
 </main>
 <div id="tip" role="status" hidden></div>
 <noscript>This page needs JavaScript to draw the charts.</noscript>
